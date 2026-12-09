@@ -5,7 +5,7 @@
 # Uso:
 #   ./setup.sh                 instala (copia a skill) e pergunta o que faltar
 #   ./setup.sh --link          instala como link para este repositório (para quem vai editar a skill)
-#   ./setup.sh --vault "<pasta do vault>"
+#   ./setup.sh --vault "<pasta do vault>" --hora HH:MM
 #   ./setup.sh --reconfigurar  pergunta a configuração de novo
 set -euo pipefail
 
@@ -14,12 +14,13 @@ SKILL_ORIGEM="$REPO/skill/estudo"
 SKILL_DESTINO="$HOME/.claude/skills/estudo"
 CONFIG_DIR="$HOME/.config/estudo-obsidian"
 CONFIG="$CONFIG_DIR/config.json"
-LINK=0; RECONF=0; VAULT_ARG=""
+LINK=0; RECONF=0; VAULT_ARG=""; HORA_ARG=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --link) LINK=1 ;;
     --reconfigurar) RECONF=1 ;;
     --vault) VAULT_ARG="${2:-}"; shift ;;
+    --hora) HORA_ARG="${2:-}"; shift ;;
     -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
     *) echo "Opção desconhecida: $1"; exit 1 ;;
   esac
@@ -29,6 +30,8 @@ done
 ok()   { printf "  \033[32m✓\033[0m %s\n" "$1"; }
 aviso(){ printf "  \033[33m!\033[0m %s\n" "$1"; }
 erro() { printf "  \033[31m✗\033[0m %s\n" "$1"; exit 1; }
+opcional(){ read -r -p "$2" "$1" || true; }                                   # vazio = usa o padrão
+obrigatorio(){ read -r -p "$2" "$1" || erro "Faltou responder: ${2## }"; }      # sem resposta = para com erro
 
 echo "1/5 Requisitos"
 command -v python3 >/dev/null || erro "Python 3 não encontrado. Instale em https://www.python.org/downloads/"
@@ -39,20 +42,26 @@ if [[ -d "/Applications/Obsidian.app" ]] || command -v obsidian >/dev/null; then
 aviso "Ligue a CLI do Obsidian em Configurações › Geral › Avançado (a skill funciona sem, mas com ela os links se atualizam ao mover notas)."
 
 echo "2/5 Configuração ($CONFIG)"
-if [[ -f "$CONFIG" && $RECONF -eq 0 && -z "$VAULT_ARG" ]]; then
+if [[ -f "$CONFIG" && $RECONF -eq 0 && -z "$VAULT_ARG" && -z "$HORA_ARG" ]]; then
   ok "Já existe; mantida. Use --reconfigurar para mudar."
 else
   VAULT="$VAULT_ARG"
   while [[ -z "$VAULT" || ! -d "${VAULT/#\~/$HOME}" ]]; do
     [[ -n "$VAULT" ]] && aviso "Pasta não encontrada: $VAULT"
-    read -r -p "  Caminho da pasta do seu vault do Obsidian: " VAULT
+    obrigatorio VAULT "  Caminho da pasta do seu vault do Obsidian: "
   done
   VAULT="${VAULT/#\~/$HOME}"
-  read -r -p "  Nome do vault [$(basename "$VAULT")]: " NOME; NOME="${NOME:-$(basename "$VAULT")}"
-  read -r -p "  Pasta dos assuntos de estudo [Estudo]: " PASTA; PASTA="${PASTA:-Estudo}"
-  read -r -p "  Pasta das Bases do Obsidian [$PASTA/Bases]: " BASES; BASES="${BASES:-$PASTA/Bases}"
-  read -r -p "  Horário da sessão da manhã [07:05]: " HORA; HORA="${HORA:-07:05}"
-  read -r -p "  Metas em minutos Piso Previsível Otimista [25 55 85]: " P V O; P="${P:-25}"; V="${V:-55}"; O="${O:-85}"
+  opcional NOME "  Nome do vault [$(basename "$VAULT")]: "; NOME="${NOME:-$(basename "$VAULT")}"
+  opcional PASTA "  Pasta dos assuntos de estudo [Estudo]: "; PASTA="${PASTA:-Estudo}"
+  opcional BASES "  Pasta das Bases do Obsidian [$PASTA/Bases]: "; BASES="${BASES:-$PASTA/Bases}"
+  echo "  Em que horário você estuda? É quando a página do dia fica pronta e chega o aviso."
+  echo "  Escolha pela sua rotina (ex.: 06:30, 12:15, 21:00). Dá para mudar depois com --reconfigurar."
+  HORA="$HORA_ARG"
+  until [[ "$HORA" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]]; do
+    [[ -n "$HORA" ]] && aviso "Use o formato HH:MM, de 00:00 a 23:59."
+    obrigatorio HORA "  Horário de estudo (HH:MM): "
+  done
+  read -r -p "  Metas em minutos Piso Previsível Otimista [25 55 85]: " P V O || true; P="${P:-25}"; V="${V:-55}"; O="${O:-85}"
   mkdir -p "$CONFIG_DIR"
   VAULT="$VAULT" NOME="$NOME" PASTA="$PASTA" BASES="$BASES" HORA="$HORA" P="$P" V="$V" O="$O" CONFIG="$CONFIG" python3 - <<'PY'
 import json, os
@@ -70,7 +79,7 @@ import json, os, shlex
 c = json.load(open(os.environ["CONFIG"], encoding="utf-8"))
 v = os.path.expanduser(c["vault"])
 for k, val in [("VAULT", v), ("PASTA_ESTUDO", c.get("pasta_estudo", "Estudo")), ("PASTA_REVISOES", c.get("pasta_revisoes", "Estudo/Revisões")),
-               ("PASTA_BASES", c.get("pasta_bases", "Estudo/Bases")), ("HORA", c.get("hora_inicio", "07:05"))]:
+               ("PASTA_BASES", c.get("pasta_bases", "Estudo/Bases")), ("HORA", c.get("hora_inicio", ""))]:
     print(f"{k}={shlex.quote(val)}")
 PY
 )"
@@ -107,7 +116,7 @@ else
 fi
 
 echo "5/5 Tarefa diária"
-ok "Crie no app do Claude uma tarefa agendada às $HORA com o texto de:"
+ok "Crie no app do Claude uma tarefa agendada às $HORA (todo dia) com o texto de:"
 echo "     $SKILL_DESTINO/tarefa-diaria.md"
 echo "     (ou rode /estudo init <assunto> no Claude Code, que oferece criar)"
 echo

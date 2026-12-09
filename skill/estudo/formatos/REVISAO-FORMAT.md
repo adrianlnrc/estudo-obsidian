@@ -27,4 +27,4 @@ horas: 0.9
 
 - **Evidência acima de tudo**: a coluna Resposta guarda o que ele disse, nas palavras dele. É o que permite ver, semanas depois, se a explicação melhorou.
 - **Implicações viram ação**: a próxima sessão do assunto lê as revisões recentes antes de escolher a lição.
-- Uma revisão por manhã. Se houver duas no dia, a segunda recebe `-2`.
+- Uma revisão por dia de estudo. Se houver duas no dia, a segunda recebe `-2`.

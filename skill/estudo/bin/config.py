@@ -3,7 +3,7 @@
 Lê ~/.config/estudo-obsidian/config.json (ou o caminho em $ESTUDO_CONFIG) e completa com os padrões.
 O setup.sh cria o arquivo. Todos os scripts de bin/ usam carregar().
 """
-import json, os, sys
+import json, os, re, sys
 
 PADRAO = {
     "vault": "",
@@ -12,7 +12,7 @@ PADRAO = {
     "pasta_revisoes": "Estudo/Revisões",
     "pasta_bases": "Estudo/Bases",
     "downloads": "~/Downloads",
-    "hora_inicio": "07:05",
+    "hora_inicio": "",
     "metas": {"piso": 25, "previsivel": 55, "otimista": 85},
     "caixas_dias": [0, 3, 7, 16, 35, 90],
     "max_fila": 15,
@@ -37,6 +37,8 @@ def carregar():
         sys.exit(f"ERRO: o vault configurado não existe: {c['vault']}")
     c["dir_estudo"] = os.path.join(c["vault"], c["pasta_estudo"])
     c["dir_revisoes"] = os.path.join(c["vault"], c["pasta_revisoes"])
+    if c["hora_inicio"] and not re.match(r"^([01][0-9]|2[0-3]):[0-5][0-9]$", c["hora_inicio"]):
+        sys.exit(f"ERRO: hora_inicio precisa estar no formato HH:MM (está \"{c['hora_inicio']}\"). Rode o setup.sh --reconfigurar.")
     if len(c["caixas_dias"]) != 6:
         sys.exit("ERRO: caixas_dias precisa ter 6 números (caixas 1 a 6).")
     return c

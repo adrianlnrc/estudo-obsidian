@@ -164,3 +164,21 @@ class TestImportar(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHorario(Base):
+    def test_sem_horario_a_pagina_nao_cita_hora(self):
+        caminho, _ = self.m["gerar"].gerar(self.c, DIA)
+        self.assertIn("Na próxima tarefa diária ou no próximo", caminho.read_text(encoding="utf-8"))
+
+    def test_horario_aparece_e_formato_errado_para(self):
+        import config
+        cfg = json.loads(Path(os.environ["ESTUDO_CONFIG"]).read_text(encoding="utf-8"))
+        cfg["hora_inicio"] = "21:30"
+        Path(os.environ["ESTUDO_CONFIG"]).write_text(json.dumps(cfg), encoding="utf-8")
+        caminho, _ = self.m["gerar"].gerar(config.carregar(), DIA, forcar=True)
+        self.assertIn("Na próxima tarefa diária (21h30)", caminho.read_text(encoding="utf-8"))
+        cfg["hora_inicio"] = "7h"
+        Path(os.environ["ESTUDO_CONFIG"]).write_text(json.dumps(cfg), encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            config.carregar()

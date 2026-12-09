@@ -34,7 +34,7 @@ def gerar(c, data=None, forcar=False):
     longa = f"{DIAS[data.weekday()].capitalize()}, {data.day} de {MESES[data.month - 1]}"
     texto = (texto.replace("{{DATA_LONGA}}", longa)
                   .replace("{{DATA_CURTA}}", data.strftime("%d/%m"))
-                  .replace("{{HORA}}", c["hora_inicio"].replace(":", "h"))
+                  .replace("{{QUANDO}}", f"Na próxima tarefa diária ({c['hora_inicio'].replace(':', 'h')})" if c["hora_inicio"] else "Na próxima tarefa diária")
                   .replace("{{DADOS}}", json.dumps(dados, ensure_ascii=False).replace("<", "\\u003c")))
     destino.write_text(texto, encoding="utf-8")
     inline_assets.inline(destino)

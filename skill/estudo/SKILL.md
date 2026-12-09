@@ -20,7 +20,7 @@ Os caminhos vêm de `~/.config/estudo-obsidian/config.json` (criado pelo `setup.
 | `vault`, `vault_nome` | pasta e nome do vault (o nome é o que a CLI do Obsidian usa) |
 | `pasta_estudo` | onde ficam os assuntos (padrão `Estudo`) |
 | `pasta_revisoes` | registros de revisão e páginas do dia (padrão `Estudo/Revisões`) |
-| `hora_inicio` | horário da sessão da manhã e do aviso diário |
+| `hora_inicio` | horário de estudo do usuário (HH:MM), escolhido no setup: quando a página do dia fica pronta e chega o aviso |
 | `metas` | minutos de cada meta PPO: `piso`, `previsivel`, `otimista` |
 | `caixas_dias` | intervalo de cada caixa de Leitner, em dias |
 | `idioma` | idioma de ensino padrão |
@@ -108,9 +108,9 @@ Datas em `AAAA-MM-DD`. Modelos em `templates/`.
 - **Zona de desenvolvimento proximal**: cada lição desafia "só o suficiente". Decida pela missão, pelos registros e pelas revisões.
 - **Glossário**: quando o assunto tem vocabulário próprio, mantenha um (`formatos/GLOSSARIO-FORMAT.md`) e respeite-o.
 
-## Metas PPO e a manhã de estudo
+## Metas PPO e a sessão do dia
 
-A sessão é de manhã, a partir de `hora_inicio`. O tempo segue três metas, com os minutos de `metas`:
+A sessão acontece no horário de estudo do usuário (`hora_inicio`). Não presuma manhã nem horário: cada pessoa define o seu no setup. O tempo segue três metas, com os minutos de `metas`:
 
 | Meta | Padrão | O que cabe |
 |---|---|---|
@@ -121,7 +121,7 @@ A sessão é de manhã, a partir de `hora_inicio`. O tempo segue três metas, co
 Todo dia mira o Previsível. Não pergunte qual é o dia: se o usuário disser que está sem tempo, vá para o Piso; se sobrar tempo e energia, ofereça o Otimista. Se o tempo acabar no meio da lição, pare, anote em "Em andamento" e **faça o despejo mesmo assim**. A sessão registra a meta atingida em `meta` (`piso`, `previsivel`, `otimista` ou `abaixo`).
 
 ### A página do dia
-`Hoje AAAA-MM-DD.html` é a página da manhã, no mesmo formato das lições (autocontida, `style.css` e os componentes `revisao.css` e `revisao.js`). Ela tem:
+`Hoje AAAA-MM-DD.html` é a página da sessão do dia, no mesmo formato das lições (autocontida, `style.css` e os componentes `revisao.css` e `revisao.js`). Ela tem:
 1. o cronômetro com as marcas Piso, Previsível e Otimista;
 2. a revisão: cada ficha pede a resposta de memória (falada ou escrita), a confiança (Chute, Acho que sei, Certeza), mostra o verso (a explicação e onde travou) e recebe a nota (Branco, Com esforço, Lembrei);
 3. o link da lição do dia e o que está "em andamento" em cada assunto;
@@ -143,7 +143,7 @@ Prepara `<pasta_estudo>/<Assunto>/`. Confirme o nome e o idioma de ensino antes 
 3. Entreviste o usuário sobre o **porquê**, o nível atual, o tempo e as fontes que já usa. Preencha Missão e Recursos (pesquise e cite; não invente fontes).
 4. Pergunte qual é o **bloco de prática** do assunto (o que ele faz na meta Otimista) e registre em Prática.
 5. Crie o `Registro 0001` com o conhecimento prévio declarado.
-6. Se ainda não existe a tarefa diária, ofereça criá-la (texto em `tarefa-diaria.md`, horário de `hora_inicio`). Termine mostrando a missão e perguntando se está certa.
+6. Se ainda não existe a tarefa diária, ofereça criá-la (texto em `tarefa-diaria.md`, no `hora_inicio` dele; se estiver vazio, pergunte o horário de estudo e grave na configuração). Termine mostrando a missão e perguntando se está certa.
 
 ## Modo sessão (sem argumento)
 

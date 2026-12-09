@@ -1,8 +1,8 @@
 # Tarefa diária do /estudo
 
-Texto da tarefa agendada que roda todo dia no horário `hora_inicio` (padrão 07:05). Crie-a no app do Claude (Tarefas agendadas › Nova) ou peça ao `/estudo init` para criar. Ela só roda com o computador ligado e o app do Claude aberto.
+Texto da tarefa agendada que roda todo dia no **seu** horário de estudo (`hora_inicio`, definido no setup). Crie-a no app do Claude (Tarefas agendadas › Nova) ou peça ao `/estudo init` para criar. Ela só roda com o computador ligado e o app do Claude aberto.
 
-Cron sugerido: `5 7 * * *` (ajuste para o seu `hora_inicio`; o app pode somar alguns minutos de atraso fixo).
+Cron: `MM HH * * *` com o seu `hora_inicio` (ex.: 06:30 vira `30 6 * * *`; 21:00 vira `0 21 * * *`). O app pode somar alguns minutos de atraso fixo; se quiser o aviso exato, adiante o cron nesses minutos.
 
 ---
 

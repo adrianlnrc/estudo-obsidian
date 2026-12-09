@@ -10,14 +10,14 @@ O núcleo é a **dificuldade desejável**: o estudo é difícil de propósito, p
 - **Pré-teste** antes da lição e **despejo de memória** no fim.
 - **Sanguessuga**: conceito com 3 brancos é reensinado por outra abordagem.
 - **Metas de tempo PPO**: Piso (dia ruim), Previsível (dia bom) e Otimista (dia excelente).
-- **Página do dia**: um HTML por manhã com a revisão, o cronômetro, o link da lição e o despejo falado.
+- **Página do dia**: um HTML por dia de estudo com a revisão, o cronômetro, o link da lição e o despejo falado.
 - **Registros**: cada lição gera registros de aprendizado e cada revisão gera um registro de revisão.
 
 Fundamentos e referências: [docs/metodo.md](docs/metodo.md). O que a skill faz e não faz: [docs/escopo.md](docs/escopo.md).
 
-## Como é uma manhã
+## Como é um dia de estudo
 
-1. **No horário da sessão** (padrão 7h05), uma tarefa agendada importa o resultado de ontem, cria a página do dia e abre no navegador.
+1. **No horário que você escolheu no setup**, de acordo com a sua rotina, uma tarefa agendada importa o resultado de ontem, cria a página do dia e abre no navegador.
 2. **Na página**: comece o cronômetro e revise as fichas. Em cada uma, responda de memória (falando ou escrevendo), diga quão certo está, compare com o verso e dê a nota.
 3. **No Claude Code**, rode `/estudo`: ele lê o que você já revisou e dá a lição do dia, com pré-teste no começo.
 4. **De volta à página**: dite "o que eu entendi" e clique em **Salvar resultado**. Na próxima tarefa ou no próximo `/estudo`, as notas, a meta atingida e o despejo vão para o Obsidian.
@@ -86,9 +86,13 @@ python3 -m unittest discover -s tests -v
 
 Os testes usam um vault de exemplo (`tests/vault-exemplo`) numa pasta temporária; nunca tocam no seu vault.
 
+## Roadmap
+
+A próxima feature é montar a rotina pelo calendário: blocos de estudo dedicados com a duração da meta PPO, tarefas e alertas criados a partir da agenda. Veja [docs/roadmap.md](docs/roadmap.md).
+
 ## Status
 
-Versão 0.1, em validação com uso diário. Problemas e ideias vão para [docs/diario-de-testes.md](docs/diario-de-testes.md) e para as issues.
+Versão 0.2, em validação com uso diário. Problemas e ideias vão para [docs/diario-de-testes.md](docs/diario-de-testes.md) e para as issues.
 
 ## Créditos
 
