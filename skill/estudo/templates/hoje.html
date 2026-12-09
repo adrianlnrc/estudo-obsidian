@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoje · {{DATA_CURTA}}</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/revisao.css">
+</head>
+<body>
+<main class="page">
+  <header class="lesson-header">
+    <p class="breadcrumb">Estudo · Página do dia</p>
+    <h1>{{DATA_LONGA}}</h1>
+    <p class="subtitle" id="subtitulo"></p>
+  </header>
+
+  <section class="bloco" aria-labelledby="t-tempo">
+    <h2 id="t-tempo">Tempo de estudo</h2>
+    <p class="dica">Comece o cronômetro ao sentar. As marcas são as suas metas: Piso, Previsível e Otimista.</p>
+    <div class="relogio">
+      <span class="digitos" id="relogio">00:00</span>
+      <div class="linha-botoes" style="flex:0 1 auto"><button class="botao cheio" id="tocar">Começar</button><button class="botao" id="zerar">Zerar</button></div>
+    </div>
+    <div class="ppo" id="ppo" role="img" aria-label="Progresso nas metas"><div class="cheio" id="ppoCheio"></div></div>
+    <p class="sans" style="font-size:.9rem;margin:0">Esqueceu de cronometrar? <label>Minutos: <input class="minutos" id="minutos" type="number" min="0" max="600" inputmode="numeric"></label> <span id="metaTxt"></span></p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-rev">
+    <h2 id="t-rev">Revisão</h2>
+    <p class="dica" id="revDica"></p>
+    <div class="trilha" id="trilha" role="img" aria-label="Fichas revisadas"></div>
+    <div id="revisando" hidden>
+      <article class="ficha" aria-live="polite">
+        <div class="topo"><span id="fTopo"></span><span id="fAtraso"></span></div>
+        <p class="nome" id="fNome"></p>
+        <p class="pergunta" id="fPergunta"></p>
+        <div class="verso" id="verso" hidden>
+          <p class="rotulo" id="vRotulo"></p><p id="vExpl"></p>
+          <p class="rotulo ruim">Onde travou da última vez</p><p id="vTravou"></p>
+          <p class="rotulo">Sua resposta agora</p><p id="vResp"></p>
+        </div>
+      </article>
+      <div id="passoResposta">
+        <p class="passo">PASSO 1 DE 3 · RESPONDA DE MEMÓRIA</p>
+        <button type="button" class="falar" data-alvo="resposta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="t">Segure para falar a resposta</span><small>ou responda em voz alta e escreva o principal</small></span></button>
+        <p class="ao-vivo" data-ao-vivo="resposta"></p>
+        <textarea class="campo curto" id="resposta" aria-label="Sua resposta"></textarea>
+        <p class="passo" style="margin-top:1rem">PASSO 2 DE 3 · QUÃO CERTO VOCÊ ESTÁ?</p>
+        <div class="linha-botoes"><button class="botao" data-conf="1">Chute</button><button class="botao" data-conf="2">Acho que sei</button><button class="botao" data-conf="3">Certeza</button></div>
+      </div>
+      <div id="passoNota" hidden>
+        <p class="passo">PASSO 3 DE 3 · COMPARE E DÊ A NOTA</p>
+        <div class="linha-botoes"><button class="botao" data-nota="branco">Branco</button><button class="botao" data-nota="esforco">Com esforço</button><button class="botao cheio" data-nota="lembrei">Lembrei</button></div>
+      </div>
+      <p class="recado" id="recado" role="status"></p>
+    </div>
+    <div id="revFim" hidden>
+      <div class="resumo-revisao" id="revResumo"></div>
+      <p class="sans" id="revFimTxt" style="font-size:.95rem"></p>
+    </div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-licao">
+    <h2 id="t-licao">Lição do dia</h2>
+    <div id="licoes"></div>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-ent">
+    <h2 id="t-ent">O que eu entendi</h2>
+    <p class="dica">De memória, sem olhar a lição. Como se explicasse a um colega.</p>
+    <div class="chips" id="chips" role="group" aria-label="Assunto"></div>
+    <button type="button" class="falar" data-alvo="despejo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span><span class="t">Segure para falar</span><small>solte para parar · no teclado, segure Espaço</small></span></button>
+    <p class="ao-vivo" data-ao-vivo="despejo"></p>
+    <textarea class="campo" id="despejo" aria-label="O que eu entendi"></textarea>
+    <p class="sans" style="font-size:.85rem;color:var(--ink-soft);margin:.4rem 0 0" id="palavras">0 palavras</p>
+  </section>
+
+  <section class="bloco" aria-labelledby="t-salvar">
+    <h2 id="t-salvar">Salvar resultado</h2>
+    <div class="salvar"><p class="sans" id="salvarResumo" style="margin:0;font-size:.95rem"></p><button class="botao cheio" id="salvar">Salvar resultado</button></div>
+    <p class="recado" id="salvarRecado" role="status"></p>
+    <div class="callout ask">O arquivo vai para a pasta Downloads. Na próxima tarefa das {{HORA}} ou no próximo <code>/estudo</code>, as notas vão para o Obsidian, com o registro de revisão e a nota de sessão. Pode salvar de novo se mudar algo: vale o mais recente.</div>
+  </section>
+
+  <nav class="lesson-footer">Dúvida sobre alguma ficha? Pergunte no <code>/estudo</code>: o Claude é o seu professor.</nav>
+</main>
+<script id="dados" type="application/json">{{DADOS}}</script>
+<script src="assets/revisao.js"></script>
+</body>
+</html>

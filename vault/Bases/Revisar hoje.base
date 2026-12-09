@@ -1,0 +1,34 @@
+filters:
+  and:
+    - tipo == "conceito"
+    - if(proxima, date(proxima) <= today(), false)
+    - not:
+        - file.inFolder("Sistema")
+formulas:
+  dias_de_atraso: if(proxima, (today() - date(proxima)).days, "")
+properties:
+  note.assunto:
+    displayName: Assunto
+  note.caixa:
+    displayName: Caixa
+  note.proxima:
+    displayName: Próxima
+  note.travou:
+    displayName: Onde travou
+  formula.dias_de_atraso:
+    displayName: Dias de atraso
+views:
+  - type: table
+    name: Revisar hoje
+    order:
+      - file.name
+      - assunto
+      - caixa
+      - proxima
+      - formula.dias_de_atraso
+      - travou
+    sort:
+      - property: caixa
+        direction: DESC
+      - property: proxima
+        direction: ASC

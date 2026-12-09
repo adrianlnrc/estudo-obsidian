@@ -1,0 +1,35 @@
+filters:
+  and:
+    - tipo == "conceito"
+    - not:
+        - file.inFolder("Sistema")
+properties:
+  note.assunto:
+    displayName: Assunto
+  note.caixa:
+    displayName: Caixa
+  note.proxima:
+    displayName: Próxima
+views:
+  - type: table
+    name: Por assunto
+    groupBy:
+      property: assunto
+      direction: ASC
+    order:
+      - file.name
+      - caixa
+      - ultima
+      - proxima
+    sort:
+      - property: proxima
+        direction: ASC
+  - type: table
+    name: Por caixa
+    groupBy:
+      property: caixa
+      direction: ASC
+    order:
+      - file.name
+      - assunto
+      - proxima

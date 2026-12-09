@@ -1,0 +1,219 @@
+/* Shared stylesheet for the teaching workspace. Tufte-inspired: serif body text,
+   generous whitespace, minimal chrome. Reused by every lesson and reference doc. */
+
+:root {
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --paper: #fdfcf9;
+  --paper-raised: #f5f2ea;
+  --rule: #ddd6c4;
+  --accent: #8a5a2b;
+  --accent-soft: #f0e6d6;
+  --code-bg: #2b2a27;
+  --code-ink: #f0ead9;
+  --good: #2f6f4f;
+  --good-bg: #e7f3ec;
+  --bad: #a13d3d;
+  --bad-bg: #f8e9e9;
+  --max-width: 680px;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: light; }
+
+body {
+  margin: 0;
+  padding: 3rem 1.5rem 6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+header.lesson-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.breadcrumb {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 0.6rem;
+}
+
+.breadcrumb a { color: var(--ink-soft); }
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 0 0 0.4rem;
+}
+
+.subtitle {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2.5rem 0 0.9rem;
+  border-left: 4px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.8rem 0 0.6rem;
+}
+
+p { margin: 0 0 1.1rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; }
+
+code {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.85em;
+  background: var(--accent-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin: 0 0 1.3rem;
+}
+
+pre code { background: none; padding: 0; color: inherit; }
+
+.callout {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0;
+}
+
+.callout.source { border-left: 4px solid var(--accent); }
+.callout.ask { border-left: 4px solid var(--good); }
+
+.diagram {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.85rem;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin: 1.3rem 0;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.7;
+}
+
+.box {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0.15em 0.5em;
+  background: var(--paper);
+}
+
+.arrow { color: var(--accent); font-weight: bold; }
+
+/* Quiz component -------------------------------------------------- */
+
+.quiz-question {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 1.3rem 1.4rem;
+  margin: 1.3rem 0;
+}
+
+.quiz-prompt {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+}
+
+.quiz-prompt code { font-weight: 400; }
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+
+.quiz-options label:hover { background: var(--accent-soft); }
+
+.quiz-check {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--paper);
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quiz-check:hover { opacity: 0.9; }
+
+.quiz-feedback {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.quiz-feedback[hidden] { display: none; }
+.quiz-feedback.correct { background: var(--good-bg); color: var(--good); }
+.quiz-feedback.incorrect { background: var(--bad-bg); color: var(--bad); }
+
+nav.lesson-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+@media print {
+  body { padding: 0; font-size: 12pt; }
+  .quiz-check { display: none; }
+}

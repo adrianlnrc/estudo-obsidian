@@ -1,0 +1,55 @@
+properties:
+  note.data:
+    displayName: Data
+  note.assunto:
+    displayName: Assunto
+  note.resumo:
+    displayName: O que entendi
+  note.horas:
+    displayName: Horas
+  note.meta:
+    displayName: Meta
+  note.brancos:
+    displayName: Brancos
+  note.travou:
+    displayName: Onde travou
+views:
+  - type: table
+    name: Diário de estudo
+    filters:
+      and:
+        - tipo == "sessao"
+    order:
+      - data
+      - assunto
+      - meta
+      - resumo
+      - horas
+    sort:
+      - property: data
+        direction: DESC
+    summaries:
+      horas: Sum
+  - type: table
+    name: Revisões
+    filters:
+      and:
+        - tipo == "revisao"
+    order:
+      - file.name
+      - meta
+      - horas
+    sort:
+      - property: data
+        direction: DESC
+  - type: table
+    name: Sanguessugas
+    filters:
+      and:
+        - tipo == "conceito"
+        - sanguessuga == true
+    order:
+      - file.name
+      - assunto
+      - brancos
+      - travou

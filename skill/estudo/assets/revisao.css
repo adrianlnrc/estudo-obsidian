@@ -1,0 +1,82 @@
+/* Componentes da página do dia (revisão espaçada, tempo PPO, despejo com fala).
+   Complementa style.css: mesmas cores e fontes das lições. */
+
+.sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+section.bloco { margin-top: 2.6rem; }
+.dica { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.9rem; color: var(--ink-soft); margin: -0.4rem 0 1rem; }
+
+.botao {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.92rem; font-weight: 600; min-height: 44px; padding: 0 1.1rem;
+  border-radius: 8px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer;
+}
+.botao:hover { background: var(--accent-soft); }
+.botao.cheio { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.botao.cheio:hover { opacity: .92; }
+.botao:focus-visible, textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.linha-botoes { display: flex; gap: .6rem; flex-wrap: wrap; }
+.linha-botoes .botao { flex: 1 1 120px; }
+
+/* Tempo com metas PPO */
+.relogio { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.relogio .digitos { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.ppo { position: relative; height: 14px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 99px; margin: 1.6rem 0 2.2rem; }
+.ppo .cheio { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; width: 0; }
+.ppo .marca { position: absolute; top: -6px; width: 2px; height: 24px; background: var(--ink); }
+.ppo .marca span { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .78rem; color: var(--ink-soft); }
+.ppo .marca.ok span { color: var(--good); font-weight: 600; }
+.minutos { width: 6rem; font: inherit; font-size: .95rem; padding: .45rem .6rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
+
+/* Revisão */
+.trilha { display: flex; gap: 3px; margin: .4rem 0 1.2rem; }
+.trilha span { flex: 1; height: 8px; border-radius: 3px; background: var(--paper-raised); border: 1px solid var(--rule); }
+.trilha span.atual { background: var(--ink); border-color: var(--ink); }
+.trilha span.lembrei { background: var(--good); border-color: var(--good); }
+.trilha span.esforco { background: var(--accent-soft); border-color: var(--accent); }
+.trilha span.branco { background: var(--bad); border-color: var(--bad); }
+
+.ficha {
+  position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 12px;
+  padding: 1.3rem 1.4rem 1.4rem; box-shadow: 0 1px 0 var(--rule), 6px 6px 0 var(--paper-raised), 12px 12px 0 var(--accent-soft);
+  margin: 0 12px 1.6rem 0;
+}
+.ficha .topo { display: flex; justify-content: space-between; gap: .8rem; flex-wrap: wrap; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .82rem; color: var(--ink-soft); }
+.ficha .nome { font-size: 1.55rem; line-height: 1.2; font-weight: 700; margin: 1rem 0 .5rem; }
+.ficha .pergunta { margin: 0; }
+.ficha .rotulo { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--ink-soft); margin: 1rem 0 .25rem; }
+.ficha .rotulo.ruim { color: var(--bad); }
+.ficha .verso p { margin: 0; }
+.passo { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .8rem; font-weight: 700; letter-spacing: .04em; color: var(--ink-soft); margin: 0 0 .5rem; }
+.recado { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .92rem; min-height: 1.4rem; margin: 1rem 0 0; }
+.resumo-revisao { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1rem 0; }
+.resumo-revisao div { flex: 1 1 110px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px; padding: .7rem .9rem; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.resumo-revisao b { display: block; font-size: 1.6rem; }
+
+/* Texto falado ou digitado */
+.campo { display: block; width: 100%; min-height: 7rem; font: inherit; font-size: 1rem; line-height: 1.55; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: .7rem .9rem; resize: vertical; }
+.campo.curto { min-height: 4.5rem; }
+.falar {
+  display: flex; align-items: center; gap: .8rem; width: 100%; min-height: 56px; margin: .2rem 0 .7rem; padding: 0 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .95rem; font-weight: 600; text-align: left;
+  border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--ink); cursor: pointer; user-select: none; touch-action: none;
+}
+.falar svg { flex: none; }
+.falar small { display: block; font-weight: 400; font-size: .8rem; color: var(--ink-soft); }
+.falar.ouvindo { background: var(--bad); border-color: var(--bad); color: #fff; }
+.falar.ouvindo small { color: #fff; }
+.ao-vivo { font-style: italic; color: var(--ink-soft); margin: 0 0 .6rem; }
+.ao-vivo:empty { display: none; }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 .9rem; }
+.chips button { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .85rem; min-height: 36px; padding: 0 .8rem; border-radius: 99px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+.chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+.salvar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.salvar .botao { min-width: 200px; }
+
+@media (max-width: 560px) {
+  body { padding: 1.6rem 1rem 4rem; font-size: 18px; }
+  .ficha { margin-right: 8px; }
+  .salvar .botao { width: 100%; }
+}
+@media print { .falar, .botao, .ppo { display: none; } }

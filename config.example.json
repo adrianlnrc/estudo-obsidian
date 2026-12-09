@@ -1,0 +1,13 @@
+{
+  "vault": "~/Caminho/Para/Seu Vault",
+  "vault_nome": "Seu Vault",
+  "pasta_estudo": "Estudo",
+  "pasta_revisoes": "Estudo/Revisões",
+  "pasta_bases": "Estudo/Bases",
+  "downloads": "~/Downloads",
+  "hora_inicio": "07:05",
+  "metas": { "piso": 25, "previsivel": 55, "otimista": 85 },
+  "caixas_dias": [0, 3, 7, 16, 35, 90],
+  "max_fila": 15,
+  "idioma": "PT-BR"
+}
