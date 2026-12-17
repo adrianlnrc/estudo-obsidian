@@ -10,7 +10,7 @@ Robert e Elizabeth Bjork chamam de *dificuldades desejáveis* as condições que
 |---|---|
 | Recuperação (testing effect) | toda sessão começa com recall de memória; você nunca relê antes de responder |
 | Espaçamento | caixas de Leitner com intervalos de 0, 3, 7, 16, 35 e 90 dias |
-| Intercalação | a revisão mistura assuntos; a prática mistura tipos de problema |
+| Intercalação | a revisão no chat fecha um assunto por vez e mistura os tipos de pergunta dentro dele; a prática mistura tipos de problema |
 | Pré-teste | 2 ou 3 perguntas sobre o tema antes de ensinar |
 | Geração e autoexplicação | despejo de memória no fim; "me explica com as suas palavras" |
 | Ensinar (efeito protégé) | nas caixas 3 a 6, "me ensina como a um colega"; o modo `aula` |

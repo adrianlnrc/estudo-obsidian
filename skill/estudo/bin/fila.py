@@ -5,7 +5,7 @@ Conceitos com `proxima` <= hoje em toda a pasta de estudo, ordenados por atraso 
 Cada item traz a pergunta no nível da caixa, a explicação (a "Minha explicação" ou o resumo da nota)
 e o último "onde travou". Traz também os assuntos, as metas PPO e as lições criadas hoje.
 
-Uso: python3 fila.py [--data AAAA-MM-DD]
+Uso: python3 fila.py [--data AAAA-MM-DD] [--tudo]   (--tudo ignora `max_fila`)
 """
 import os, sys, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -52,6 +52,7 @@ def montar(c, hoje=None):
         itens.append({
             "conceito": nome, "assunto": assunto, "caixa": cx, "atraso": (hoje - px).days,
             "sanguessuga": notas.prop(cab, "sanguessuga") == "true",
+            "brancos": int(notas.prop(cab, "brancos", "0") or 0),
             "pergunta": pergunta(nome, cx),
             "explicacao": (minha or resumo)[:320], "explicacao_tipo": "sua" if minha else "nota",
             "travou": notas.sem_link(notas.prop(cab, "travou"))[:240],
@@ -70,4 +71,7 @@ if __name__ == "__main__":
     data = None
     if "--data" in sys.argv:
         data = datetime.date.fromisoformat(sys.argv[sys.argv.index("--data") + 1])
-    print(json.dumps(montar(config.carregar(), data), ensure_ascii=False))
+    c = config.carregar()
+    if "--tudo" in sys.argv:
+        c["max_fila"] = None
+    print(json.dumps(montar(c, data), ensure_ascii=False))

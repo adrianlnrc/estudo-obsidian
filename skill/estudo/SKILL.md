@@ -29,7 +29,7 @@ Scripts em `bin/` (todos leem a configuração; `SKILL=~/.claude/skills/estudo`)
 
 | Script | Faz |
 |---|---|
-| `python3 $SKILL/bin/fila.py` | fila de revisão do dia em JSON |
+| `python3 $SKILL/bin/fila.py [--tudo]` | fila de revisão do dia em JSON (`--tudo`: todos os vencidos, sem o corte de `max_fila`) |
 | `python3 $SKILL/bin/gerar_hoje.py [--forcar] [--abrir]` | página do dia `Hoje AAAA-MM-DD.html` |
 | `python3 $SKILL/bin/importar_resultado.py` | importa o `estudo-resultado-*.json` salvo pela página |
 | `python3 $SKILL/bin/aplicar_revisao.py < notas.json` | aplica notas de revisão nos conceitos |
@@ -120,6 +120,8 @@ A sessão acontece no horário de estudo do usuário (`hora_inicio`). Não presu
 
 Todo dia mira o Previsível. Não pergunte qual é o dia: se o usuário disser que está sem tempo, vá para o Piso; se sobrar tempo e energia, ofereça o Otimista. Se o tempo acabar no meio da lição, pare, anote em "Em andamento" e **faça o despejo mesmo assim**. A sessão registra a meta atingida em `meta` (`piso`, `previsivel`, `otimista` ou `abaixo`).
 
+**Pausa**: nas metas acima do Piso, proponha 5 min a cada ~25 de foco, sem tela (andar, água), no fim de um conceito e nunca no meio. O descanso deixa a mente trabalhar no que travou, por isso o conceito difícil volta depois dela. A pausa não conta nos minutos da meta. No chat você não mede o tempo: proponha pela quantidade de conceitos feitos e aceite o que ele disser.
+
 ### A página do dia
 `Hoje AAAA-MM-DD.html` é a página da sessão do dia, no mesmo formato das lições (autocontida, `style.css` e os componentes `revisao.css` e `revisao.js`). Ela tem:
 1. o cronômetro com as marcas Piso, Previsível e Otimista;
@@ -172,8 +174,8 @@ Prepara `<pasta_estudo>/<Assunto>/`. Confirme o nome e o idioma de ensino antes 
 Revisão de **todos os assuntos** no chat, com você julgando. Serve quando ele quer feedback em vez de autoavaliação.
 
 1. Sem minutos, pergunte "quanto tempo você tem?".
-2. Pegue a fila com `fila.py` e corte pelo tempo (~1 min nas caixas 1–2, 2–3 min nas 3–6).
-3. **Misture os assuntos.** Siga o "Protocolo de revisão" inteiro.
+2. Pegue todos os vencidos com `fila.py --tudo` e monte a sessão pela "Dificuldade e tempo".
+3. Vá **um assunto inteiro por vez**: mande todas as perguntas dele juntas, numeradas (misturando os tipos), e corrija seguindo a "Correção". As perguntas do próximo assunto só aparecem quando este estiver fechado.
 4. Reagende cada conceito (você pode montar a lista e passar por `aplicar_revisao.py`).
 5. Feche com um despejo curto e crie a revisão e a sessão do dia.
 
@@ -198,6 +200,34 @@ Prepara o **roteiro** de uma aula (por exemplo, um vídeo). Ensinar é a revisã
 
 ### Confiança antes da resposta
 Antes de responder, ele dá a confiança: 1 Chute, 2 Acho que sei, 3 Certeza. Quando a confiança e a nota divergem, mostre: errar com "Certeza" é o erro que mais fixa quando corrigido. Registre a confiança na linha de "Onde travou".
+
+### Dificuldade e tempo
+Qualidade antes de quantidade: a dificuldade **para ele** decide quantos conceitos cabem. Se dois sinais divergem, vale o mais difícil; se ele disser que algo é mais fácil ou mais difícil, ajuste.
+
+| Dificuldade | Sinal | Tempo |
+|---|---|---|
+| Fácil | caixa ≥ 3, sem erro na última vez (`travou`) | ~1 min |
+| Média | caixa 2, ou último acerto com esforço | ~3 min |
+| Difícil | caixa 1, `brancos` > 0, ou a pergunta pede código ou conta | ~5 min |
+
+Misture: no máximo 1 ou 2 difíceis por sessão (sanguessuga conta como difícil e entra primeiro), o resto médio e fácil. Dentro da mesma dificuldade, entra o mais atrasado. Se faltarem fáceis, faça menos conceitos. Em 15 min: 1 difícil, 2 médios e 4 fáceis.
+
+### Correção
+Corrigir não é ensinar: um erro só está tratado quando ele **usa** a ideia. Vale para toda revisão no chat.
+
+1. **Primeira mensagem**: os acertos, uma linha cada, e o primeiro erro.
+2. **Um erro por mensagem**. Ele não deve precisar rolar a tela, então cada erro traz, nesta ordem: a **pergunta**; **Você disse** (citação literal do trecho que importa); **Acertou**; **Corrigir**; **Resposta completa**.
+3. **Erro parcial**: pare em Corrigir, com uma pista no lugar da solução, e espere a nova tentativa. A resposta completa vem depois dela.
+4. **Branco**: comece por uma **analogia** com algo que ele já conhece (trabalho, rotina, conceito de caixa alta) e diga onde ela deixa de valer; depois explique do zero, passo a passo, com um exemplo. Pista não ajuda quem não tem nenhum pedaço da ideia.
+5. **Linguagem**: frases completas, exemplo com números ou código, e todo termo técnico explicado na primeira vez que aparece.
+6. **Confirme** antes do próximo erro: um caso novo e pequeno quando dá para calcular ou programar; reexplicar com as palavras dele quando é definição.
+7. **Não entrou?** Tente mais uma vez por outro caminho (outra analogia, desenho, partes menores). Se ainda não entrar, deixe o conceito descansar e volte a ele uma última vez depois da pausa ou, sem pausa na sessão, no fim do assunto. Se continuar travado, anote em `travou` e no Backlog do assunto para virar lição, e siga.
+8. **Fechar o assunto**: com os erros tratados, faça **uma pergunta de ligação** que junte dois ou mais conceitos do dia num bloco só (ex.: "como a memoização tira o Fibonacci do exponencial?"). Ela não vale nota. Depois pergunte se ficou dúvida e sugira o próximo. Ele também pode pedir "próximo".
+
+A nota é sempre a da **primeira resposta**: acertar logo após a explicação não prova que vai lembrar depois.
+
+### Complemento
+Nos acertos com confiança 2 (Acho que sei), ou quando ele pedir, acrescente à linha do acerto o que faltou, o porquê e um exemplo curto. Não muda a nota.
 
 ### Resultado
 
