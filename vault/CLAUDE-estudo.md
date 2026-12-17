@@ -12,6 +12,7 @@ Os assuntos de estudo ficam em `{{PASTA_ESTUDO}}/<Assunto>/` e seguem a skill `/
 | revisao | `data`, `conceitos`, `meta`, `horas` |
 | sessao | `assunto`, `projeto` (opcional), `horas` (decimal), `data`, `meta`, `resumo`, `revisao` |
 | aula | `assunto`, `data`, `conceitos`, `video` |
+| anotacao | `assunto`, `data`, `revisada` (texto livre da pessoa; o Claude não altera) |
 
 Metas PPO de tempo: `meta` é `piso`, `previsivel`, `otimista` ou `abaixo`. As Bases ficam em `{{PASTA_BASES}}/`.
 <!-- estudo-obsidian: fim -->

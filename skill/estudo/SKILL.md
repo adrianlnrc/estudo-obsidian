@@ -33,6 +33,8 @@ Scripts em `bin/` (todos leem a configuração; `SKILL=~/.claude/skills/estudo`)
 | `python3 $SKILL/bin/gerar_hoje.py [--forcar] [--abrir]` | página do dia `Hoje AAAA-MM-DD.html` |
 | `python3 $SKILL/bin/importar_resultado.py` | importa o `estudo-resultado-*.json` salvo pela página |
 | `python3 $SKILL/bin/aplicar_revisao.py < notas.json` | aplica notas de revisão nos conceitos |
+| `python3 $SKILL/bin/anotacoes.py [--assunto NOME] [--todas]` | anotações dele ainda não aproveitadas (novas ou alteradas) |
+| `python3 $SKILL/bin/anotacoes.py --marcar "Nome"` | marca a anotação como aproveitada (`revisada`) |
 | `python3 $SKILL/bin/inline_assets.py arquivo.html` | embute CSS e JS num HTML |
 
 ## Onde o workspace vive
@@ -90,6 +92,7 @@ Datas em `AAAA-MM-DD`. Modelos em `templates/`.
 | registro | `Registro NNNN - <título>.md` | `tipo: registro`, `assunto`, `data`, `conceitos` (formato em `formatos/REGISTRO-FORMAT.md`) |
 | revisão | `Revisão AAAA-MM-DD.md` em `pasta_revisoes` | `tipo: revisao`, `data`, `conceitos`, `meta`, `horas` (formato em `formatos/REVISAO-FORMAT.md`) |
 | sessão | `Sessão AAAA-MM-DD <Assunto>.md` (se existir, `-2`) | `tipo: sessao`, `assunto`, `horas` (decimal), `data`, `meta`, `resumo`, `revisao`; corpo com `## O que entendi` e `## Revisão` |
+| anotação | qualquer nome, na pasta do assunto | `tipo: anotacao`, `assunto`, `data`, `revisada`; texto livre e `## Dúvidas`. Sem `tipo` também vale |
 | aula | `Aula - <tema>.md` | `tipo: aula`, `assunto`, `data`, `conceitos`, `video` |
 
 **Registro e revisão têm o mesmo papel**: o registro guarda o que foi aprendido numa lição; a revisão guarda o que aconteceu no recall. Os dois alimentam a zona de desenvolvimento proximal: leia os mais recentes antes de decidir o que ensinar.
@@ -151,7 +154,7 @@ Prepara `<pasta_estudo>/<Assunto>/`. Confirme o nome e o idioma de ensino antes 
 
 ### Abertura
 1. Rode `importar_resultado.py`: resultados da página do dia viram notas antes de qualquer pergunta, para você não repetir o que ele já revisou.
-2. Leia a nota central, o `CLAUDE.md`, os registros e revisões mais recentes e a lista de lições.
+2. Leia a nota central, o `CLAUDE.md`, os registros e revisões mais recentes, a lista de lições e as anotações do assunto ("Anotações dele").
 3. **Sanguessuga primeiro**: se um conceito do assunto tem `sanguessuga: true`, ele é a lição de hoje.
 4. **Revisão**: se a página do dia de hoje ainda tem fichas por fazer, mande o usuário para ela (`gerar_hoje.py --abrir`) e espere o "salvei". Se ele preferir revisar com você, faça no chat seguindo o "Protocolo de revisão": embaralhe, no máximo 15, ele responde antes de qualquer pista, sem reabrir notas. No fim, crie a revisão (`templates/revisao.md`).
 5. Recomende **uma** lição a partir do backlog e da zona proximal. Não pergunte qual é o próximo tópico.
@@ -175,7 +178,7 @@ Revisão de **todos os assuntos** no chat, com você julgando. Serve quando ele 
 
 1. Sem minutos, pergunte "quanto tempo você tem?".
 2. Pegue todos os vencidos com `fila.py --tudo` e monte a sessão pela "Dificuldade e tempo".
-3. Vá **um assunto inteiro por vez**: mande todas as perguntas dele juntas, numeradas (misturando os tipos), e corrija seguindo a "Correção". As perguntas do próximo assunto só aparecem quando este estiver fechado.
+3. Antes de cada assunto, leia as anotações dele ("Anotações dele"). Depois vá **um assunto inteiro por vez**: mande todas as perguntas dele juntas, numeradas (misturando os tipos), e corrija seguindo a "Correção". As perguntas do próximo assunto só aparecem quando este estiver fechado.
 4. Reagende cada conceito (você pode montar a lista e passar por `aplicar_revisao.py`).
 5. Feche com um despejo curto e crie a revisão e a sessão do dia.
 
@@ -228,6 +231,17 @@ A nota é sempre a da **primeira resposta**: acertar logo após a explicação n
 
 ### Complemento
 Nos acertos com confiança 2 (Acho que sei), ou quando ele pedir, acrescente à linha do acerto o que faltou, o porquê e um exemplo curto. Não muda a nota.
+
+### Anotações dele
+Ele anota livremente na pasta do assunto. Antes das perguntas de um assunto, rode `anotacoes.py --assunto <Assunto>` e leia o que está pendente.
+
+1. **Nas perguntas**: use os termos e exemplos dele, sem mostrar a anotação antes da resposta (seria reler).
+2. **Na correção**: aponte onde a resposta bate com o que ele anotou e onde diverge.
+3. **Dúvidas**: responda as de `## Dúvidas` quando o assunto fechar.
+4. **Ideia que ainda não é conceito**: ao fechar o assunto, sugira virar ficha, no máximo 3 por sessão, e crie só as que ele aceitar (`origem: "[[Nome da anotação]]"`, caixa 1). Se já existe conceito parecido, ligue.
+5. **Erro na anotação**: mostre a ele e sugira o texto certo. **Nunca altere o texto**: a anotação é dele.
+6. **Desenhos** (`desenho: true`): leia os textos em `## Text Elements`; não edite o arquivo nem marque.
+7. No fim, ligue a anotação em `## Minhas notas` da nota central (ou o desenho em `## Recursos`) se `ligada` for falso, e rode `--marcar` nas que leu por inteiro. Se sobrarem ideias, anote no Backlog.
 
 ### Resultado
 

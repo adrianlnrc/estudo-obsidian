@@ -182,3 +182,36 @@ class TestHorario(Base):
         Path(os.environ["ESTUDO_CONFIG"]).write_text(json.dumps(cfg), encoding="utf-8")
         with self.assertRaises(SystemExit):
             config.carregar()
+
+
+class TestAnotacoes(Base):
+    def setUp(self):
+        super().setUp()
+        import anotacoes
+        self.a = importlib.reload(anotacoes)
+        self.pasta = self.vault / "Estudo" / "Python"
+        (self.pasta / "Livre.md").write_text("texto sem cabeçalho\n", encoding="utf-8")
+        (self.pasta / "Desenho.md").write_text("---\n\nexcalidraw-plugin: parsed\ntags: [excalidraw]\n\n---\n# Excalidraw Data\n", encoding="utf-8")
+        (self.pasta / "Vazia.md").write_text("\n", encoding="utf-8")
+        (self.pasta / "CLAUDE.md").write_text("regras\n", encoding="utf-8")
+
+    def test_lista_so_anotacoes_e_desenhos(self):
+        n = {i["nota"]: i for i in self.a.listar(self.c, "python")}
+        self.assertEqual(set(n), {"Livre", "Desenho"})
+        self.assertTrue(n["Desenho"]["desenho"])
+
+    def test_marcar_preserva_o_texto_e_reabre_quando_muda(self):
+        p = self.pasta / "Livre.md"
+        self.assertTrue(self.a.marcar(self.c, "Livre")["ok"])
+        cab, corpo = self.m["notas"].ler(p)
+        self.assertEqual(corpo, "texto sem cabeçalho\n")
+        self.assertIn("tipo: anotacao", cab)
+        self.assertNotIn("Livre", [i["nota"] for i in self.a.listar(self.c)])
+        depois = datetime.datetime.now().timestamp() + 600
+        os.utime(p, (depois, depois))
+        self.assertIn("Livre", [i["nota"] for i in self.a.listar(self.c)])
+
+    def test_nao_marca_desenho(self):
+        antes = (self.pasta / "Desenho.md").read_bytes()
+        self.assertFalse(self.a.marcar(self.c, "Desenho")["ok"])
+        self.assertEqual(antes, (self.pasta / "Desenho.md").read_bytes())
